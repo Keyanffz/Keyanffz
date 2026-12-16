@@ -1,9 +1,9 @@
 <p align="center">
-<img src="./atelier/header.f271f847.svg" width="100%" alt="Keyanffz — Muhammad Nafi Anzalulrahman"/>
+<img src="./atelier/header.aeb5e09a.svg" width="100%" alt="Keyanffz — Muhammad Nafi Anzalulrahman"/>
 </p>
 
 <p align="center">
-<a href="https://github.com/Keyanffz/kelas3d"><img src="./atelier/kelas3d.4fe50e20.svg" width="100%" alt="Kelas3D — A virtual classroom where avatars respond to laptop activity in real time."/></a>
+<a href="https://github.com/Keyanffz/kelas3d"><img src="./atelier/kelas3d.3d2762c0.svg" width="100%" alt="Kelas3D — A virtual classroom where avatars respond to laptop activity in real time."/></a>
 </p>
 
 <p align="center">
@@ -19,12 +19,12 @@
 </p>
 
 <p align="center">
-<img src="./atelier/stats.bc3f5585.svg" width="49%" alt="GitHub stats"/>
-<img src="./atelier/languages.3714c695.svg" width="49%" alt="Top languages"/>
+<img src="./atelier/stats.e14f35bb.svg" width="49%" alt="GitHub stats"/>
+<img src="./atelier/languages.a2fc5ed3.svg" width="49%" alt="Top languages"/>
 </p>
 
 <p align="center">
-<img src="./atelier/activity.4d2f089f.svg" width="100%" alt="Contributions over the past year"/>
+<img src="./atelier/activity.e3481407.svg" width="100%" alt="Contributions over the past year"/>
 </p>
 
 <p align="center">
