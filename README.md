@@ -1,16 +1,32 @@
-## Hi there 👋
+<p align="center">
+<img src="./atelier/header.f271f847.svg" width="100%" alt="Keyanffz — Muhammad Nafi Anzalulrahman"/>
+</p>
 
-<!--
-**Keyanffz/Keyanffz** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+<a href="https://github.com/Keyanffz/kelas3d"><img src="./atelier/kelas3d.4fe50e20.svg" width="100%" alt="Kelas3D — A virtual classroom where avatars respond to laptop activity in real time."/></a>
+</p>
 
-Here are some ideas to get you started:
+<p align="center">
+<a href="https://github.com/Keyanffz/shorekeeper-dekstop"><img src="./atelier/shorekeeper-dekstop.d0c76c5c.svg" width="100%" alt="Shorekeeper Pet — A 3D companion you can pet, drag around or leave to stretch on your desktop."/></a>
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+<a href="https://github.com/Keyanffz/voice-command"><img src="./atelier/voice-command.ef952a12.svg" width="100%" alt="Voice Command — Open apps and websites by speaking Indonesian. Whisper runs locally."/></a>
+</p>
+
+<p align="center">
+<img src="./atelier/stack.5de7aaaa.svg" width="100%" alt="typescript, react, next, three, git, php, laravel, go, python, blender, archlinux"/>
+</p>
+
+<p align="center">
+<img src="./atelier/stats.bc3f5585.svg" width="49%" alt="GitHub stats"/>
+<img src="./atelier/languages.3714c695.svg" width="49%" alt="Top languages"/>
+</p>
+
+<p align="center">
+<img src="./atelier/activity.4d2f089f.svg" width="100%" alt="Contributions over the past year"/>
+</p>
+
+<p align="center">
+<img src="./atelier/footer.1a9dab5d.svg" width="100%" alt="Readme Atelier"/>
+</p>

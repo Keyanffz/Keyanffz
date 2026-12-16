@@ -1,0 +1,38 @@
+name: Lofi Night
+on:
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [atelier.yml, build.mjs, .github/workflows/readme-atelier.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: profile
+      - uses: actions/checkout@v4
+        with:
+          repository: monokernn/readme-atelier
+          ref: 37869cbb55133bd8594c068a45d77e10556b2dfb
+          path: atelier
+          persist-credentials: false
+      - run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+        working-directory: atelier
+      - run: node build.mjs
+        working-directory: profile
+      - working-directory: profile
+        run: |
+          git add README.md atelier
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Lofi Night"
+          git push
