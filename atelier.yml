@@ -1,9 +1,0 @@
-username: Keyanffz
-theme: pixel
-name: Keyanffz
-tagline: Muhammad Nafi Anzalulrahman
-about:
-  - I build 3D spaces and tools for the desktop.
-  - Udinus, Semarang / Arch Linux + Hyprland
-stack: [typescript, react, next, three, git, php, laravel, go, python, blender, archlinux]
-sections: [header, repos, stack, stats, activity, footer]

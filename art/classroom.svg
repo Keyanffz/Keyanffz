@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="72" viewBox="0 0 43 36" shape-rendering="crispEdges">
+<style>@media(prefers-reduced-motion:no-preference){.move{animation:motion 2s steps(4) alternate infinite}@keyframes motion{to{transform:translateY(-4px)}}}</style>
+<rect width="36" height="36" rx="6" fill="#1b2154"/>
+<path d="M5 10h3M6 9v3m22-6h3m-2-1v3M5 28h2m23-3h2" stroke="#ffdba1"/>
+<path fill="#4d418d" d="M2 23l16-8 16 8-16 8z"/>
+<g class="move"><path fill="#ffdc95" d="M8 14l10-5 10 5v10l-10 5-10-5z"/>
+<path fill="#fb906c" d="M8 14l10 5v10L8 24z"/><path fill="#b65376" d="M28 14l-10 5v10l10-5z"/>
+<path fill="#fff6d8" d="M10 18h2v3h-2zm4 2h2v3h-2zm6 0h2v3h-2zm4-2h2v3h-2z"/></g>
+</svg>

@@ -1,83 +1,47 @@
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
-import { parseConfigYaml, fetchProfile, renderNamedCard, renderCard, fingerprint } from '../atelier/dist/index.js';
-import { font } from '../atelier/dist/fonts/index.js';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { scrapeCalendar } from '../atelier/dist/github.js';
 
-const cfg = parseConfigYaml(readFileSync('atelier.yml', 'utf8'));
-const profile = await fetchProfile(cfg.username, { noAvatar: true });
-if (!profile.calendar?.length && !profile.stats.contributions) throw Error('Missing contribution calendar');
-
-const repeat = (n, fn) => Array.from({length:n}, (_,i) => fn(i)).join('');
-// Three tiles on an isometric classroom floor.
-const classroom = `
-  <path d="M552 98l115-56 115 56-115 56z" fill="#362268" stroke="#7853bc" stroke-width="2"/>
-  ${repeat(7,i=>`<path d="M${566+i*14} ${91-i*7}l114 56 M${768-i*14} ${91-i*7}l-114 56" stroke="#563a95"/>`)}
-${[[610,80,'#ff87b4'],[724,80,'#6ee7ff'],[667,107,'#ffda84']].map(([x,y,color],i)=>`
-    <g transform="translate(${x} ${y})"><g class="float" style="animation-delay:-${i}s">
-    <path d="M-26 0v-32l26-13 26 13v32L0 13z" fill="${color}"/>
-    <path d="M-26-32L0-19V13L-26 0Z" fill="#25184c" opacity=".35"/>
-    <path d="M26-32L0-19V13L26 0Z" fill="#25184c" opacity=".6"/>
-    <path d="M-17-19v7m8-3v7" stroke="#fff5de" stroke-width="4"/></g></g>`).join('')}`;
-const desktop = `
-  <path fill="#9d83ea" d="M564 22h206v116H564z"/>
-  <path fill="#30195b" d="M568 38h198v96H568z"/>
-  ${repeat(3,i=>`<rect x="${572+i*10}" y="28" width="5" height="5" fill="#271343"/>`)}
-  ${repeat(7,i=>`<rect x="568" y="${45+i*10}" width="198" height="10" fill="#ff83ab" opacity="${i/8}"/>`)}
-  <circle cx="703" cy="81" r="21" fill="#ffe6a0"/>
-  <path d="M568 98l42-30 57 40 24-11 26 7 49-29v59H568z" fill="#593377"/>
-  <path d="M568 90l39 14 19-5 60 27 80-31v39H568z" fill="#140c31"/>
-  <g class="float"><path d="M636 76l16 23-10-1-5 8z" fill="white" stroke="#1b1140" stroke-width="2"/>
-  <path d="M655 75v-8h7v4h4v-4h7v8l-9 9z" fill="#ff72b4"/></g>`;
-const voice = repeat(39,i=>{
-  const height=8+Math.round(48*(1+Math.cos(i*.84))*Math.sin(i*Math.PI/38));
-  return `<rect class="pulse" x="${552+i*6}" y="${80-height/2}" width="4" height="${height}" fill="${i%4?'#6ee7ff':'#ffcf82'}" style="animation-delay:-${i*.13}s"/>`;
-});
-const projects = [
-  ['kelas3d','Kelas3D','Next.js / Three.js / Laravel','A virtual classroom where avatars respond','to laptop activity in real time.', classroom],
-  ['shorekeeper-dekstop','Shorekeeper Pet','JavaScript / Windows / Hyprland','A 3D companion you can pet, drag around','or leave to stretch on your desktop.', desktop],
-  ['voice-command','Voice Command','Python / Whisper / Sastrawi','Open apps and websites by speaking','Indonesian. Whisper runs locally.', voice],
-];
-const assets = {};
-const blocks = [];
-function add(id, label, svg, width='100%') {
-  const path = 'atelier/'+id+'.svg';
-  assets[path] = svg;
-  return `<img src="./${path}" width="${width}" alt="${label}"/>`;
-}
-for (const section of cfg.sections) {
-  if (section === 'repos') {
-    for (const [id,title,tools,line1,line2,art] of projects) {
-      const svg = await renderCard({
-        w:840, h:160, title, fonts:['pixelify400','silkscreen400'],
-        css:`text{${font('pixelify400',19)};fill:#dfd5ff}
-          .title{${font('silkscreen400',22)};fill:#fff1cb}
-          .tools{font-size:16px;fill:#ff92c3}
-          @media(prefers-reduced-motion:no-preference){
-            .float{animation:lift 3s steps(4) infinite}
-            .pulse{transform-origin:center;animation:speak 1.4s steps(6) infinite}
-          }
-          @keyframes lift{50%{transform:translateY(-8px)}}
-          @keyframes speak{50%{transform:scaleY(.28)}}`,
-        body:`<rect width="840" height="160" fill="#160d33"/>
-          <path d="M0 0h6v160H0z" fill="#6547ab"/>
-          <text class="title" x="28" y="41">${title}</text>
-          <text x="28" y="75">${line1}</text><text x="28" y="98">${line2}</text>
-          <text class="tools" x="28" y="135">${tools}</text>
-          <g shape-rendering="crispEdges">${art}</g>`
-      });
-      blocks.push(`<a href="https://github.com/${cfg.username}/${id}">${add(id,title+' — '+line1+' '+line2,svg)}</a>`);
-    }
-  } else {
-    const labels = {header:cfg.name+' — '+cfg.tagline,stats:'GitHub stats',languages:'Top languages',stack:cfg.stack.join(', '),activity:'Contributions over the past year',footer:'Readme Atelier'};
-    const row = [];
-    for (const id of section==='stats'?['stats','languages']:[section]) {
-      row.push(add(id,labels[id],await renderNamedCard(profile,cfg,id),section==='stats'?'49%':'100%'));
-    }
-    blocks.push(row.join('\n'));
-  }
-}
-const {files,names} = fingerprint(assets);
-const md = blocks.map(b=>'<p align="center">\n'+b+'\n</p>').join('\n\n');
-mkdirSync('atelier',{recursive:true});
-for(const [path,svg] of Object.entries(files)) writeFileSync(path,svg);
-writeFileSync('README.md',md.replace(/atelier\/[\w-]+\.svg/g,path=>names[path])+'\n');
-for(const f of readdirSync('atelier')) if(/\.[a-f0-9]{8}\.svg$/.test(f) && !files['atelier/'+f]) unlinkSync('atelier/'+f);
+const days = (await scrapeCalendar('Keyanffz')).filter(day => day.date).slice(-364);
+if (days.length !== 364 || !days.some(day => day.count)) throw Error('Incomplete public calendar');
+const sum = list => list.reduce((n, day) => n + day.count, 0);
+const repeat = (n, fn) => Array.from({length:n}, (_, i) => fn(i)).join('');
+const weeks = Array.from({length:52}, (_, i) => sum(days.slice(i*7, i*7+7)));
+const peak = Math.max(...weeks);
+const buildings = weeks.map((count,i) => {
+  const floors = Math.round(13 * Math.sqrt(count/peak));
+  const h = 10 + floors * 6;
+  const windows = repeat(floors, j => repeat(3,k => {
+    const color = ['#ffba81','#ffe6ad','#8565c7','#473e91','#ff9992'][(i*7+j*13+k*k+j*k)%5];
+    return `<path fill="${color}" d="M${3+k*5} ${4+j*6}h3v3h-3z"/>`;
+  }));
+  return `<g transform="translate(${i*20} ${132-h})"><rect width="19" height="${h}" fill="#181844"/><path d="M0 0h19v2H0z" fill="#796ab4"/>${windows}</g>`;
+}).join('');
+const train = repeat(4,i=>`<g transform="translate(${84*i} 0)">
+  <path d="M0 0h76l6 8v10H0z" fill="#f8d4af"/><path d="M0 13h82v4H0z" fill="#f06163"/>
+  ${repeat(6,j=>`<path d="M${4+j*12} 3h9v8h-9z" fill="#423a72"/><path d="M${5+j*12} 4h7v5h-7z" fill="${j%3?'#ffb96a':'#8162a3'}"/>`)}
+  <path d="M6 18h10v3H6zM66 18h10v3H66z" fill="#090e29"/></g>`);
+const city = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 168" width="1040" height="168" shape-rendering="crispEdges">
+<title>52 weeks in Semarang. Taller buildings mean more contributions.</title>
+<style>@media(prefers-reduced-motion:no-preference){
+#train{animation:ride 21s linear -11s infinite}
+@keyframes ride{from{transform:translateX(-336px)}to{transform:translateX(1040px)}}
+.spark{animation:glint 3s steps(4) infinite alternate}
+@keyframes glint{to{opacity:.2}}}</style>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101e5c"/><stop offset=".45" stop-color="#5c54a8"/><stop offset=".77" stop-color="#fa8e91"/></linearGradient></defs>
+<rect width="1040" height="168" fill="url(#sky)"/>
+${repeat(72,i=>`<path class="spark" style="animation-delay:-${i%8*.6}s" fill="#fff4cd" d="M${(i*179)%1040} ${(i*i*7+i*3)%73}h2v2h-2z"/>`)}
+<circle cx="208" cy="56" r="25" fill="#ffdfaa"/>
+<path fill="#55448a" d="M0 83l98-12 68 11 81-20 87 26 132-31 92 24 146-48 138 49 106-32 92 31v59H0z"/>
+${repeat(80,i=>`<rect x="${13*i}" y="${76+(i*17)%34}" width="14" height="60" fill="#302967"/>`)}
+${buildings}
+<path fill="#0c1031" d="M0 132h1040v36H0z"/>
+${repeat(16,i=>`<path d="M${i*70} 88v51h3V88h-3l70 9v-1z" fill="#141439"/>`)}
+<g transform="translate(0 111)"><g id="train">${train}<path fill="#fff9b3" d="M330 10h5v3h-5z"/></g></g>
+<path d="M0 132h1040v3H0z" fill="#a983ba"/>
+${repeat(26,i=>`<path fill="#282255" d="M${40*i} 145h36v20H${40*i}z"/>`)}
+</svg>`;
+writeFileSync('art/night.svg', city);
+const file = 'README.md';
+const intro = readFileSync(file,'utf8').split('<!-- activity -->')[0];
+const summary = `**${sum(days)} contributions** over 52 weeks · **${sum(days.slice(-7))}** over 7 days`;
+writeFileSync(file, intro + `<!-- activity -->\n${summary}\n\n![Animated commuter train passing a skyline of weekly contributions](art/night.svg)\n\n<sub>One building per week, oldest to newest. The busier the week, the taller the building.</sub>\n`);
