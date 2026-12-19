@@ -30,7 +30,7 @@ Open apps by voice in Indonesian with local transcription.<br>
 ## Semarang after dark
 
 <!-- activity -->
-**995 contributions** over 52 weeks · **62** over 7 days
+**1037 contributions** over 52 weeks · **98** over 7 days
 
 ![Animated commuter train passing a skyline of weekly contributions](art/night.svg)
 
